@@ -14,6 +14,8 @@ $ vi calico.yaml
 modify
 - `etcd_endpoints`
 - `CALICO_IPV4POOL_CIDR`
+  - `--cluster-cidr (pre 1.6)` or `--pod-network-cidr (1.6+)` must match the Calico
+  - The CIDR specified with the kubeadm flag `--service-cidr` should not overlap with the Calico IP Pool
 - `K8S_API` (if needed)
 
 ```
