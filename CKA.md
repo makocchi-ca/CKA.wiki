@@ -31,7 +31,7 @@ $ cat /etc/cni/net.d/10-calico.conf
 
 adding `--network-plugin=cni` and `--cni-conf-dir=/etc/cni/net.d`
 ```
-$ sytemctl restart kubele`
+$ sytemctl restart kubelet
 ```
 
 
