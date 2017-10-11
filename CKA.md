@@ -44,6 +44,7 @@ $ ./calicoctl get pool
 
 ## other docs
 
+- bgp uses TCP port 179
 - https://docs.projectcalico.org/v2.4/getting-started/kubernetes/installation/hosted/
 - https://docs.projectcalico.org/v2.4/usage/configuration/bgp
 - https://docs.projectcalico.org/v2.4/reference/cni-plugin/configuration
