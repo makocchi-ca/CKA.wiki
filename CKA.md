@@ -2,3 +2,50 @@
 - https://medium.com/@walidshaari/kubernetes-certified-administrator-cka-43a25ca4c61c
 - https://github.com/kelseyhightower/kubernetes-the-hard-way/tree/master/docs
 - https://github.com/walidshaari/Kubernetes-Certified-Administrator
+
+# calico
+
+## install
+
+```
+$ wget https://docs.projectcalico.org/v2.4/getting-started/kubernetes/installation/hosted/calico.yaml
+$ vi calico.yaml
+```
+modify
+- `etcd_endpoints`
+- `CALICO_IPV4POOL_CIDR`
+- `K8S_API` (if needed)
+
+```
+$ wget https://docs.projectcalico.org/v2.4/getting-started/kubernetes/installation/rbac.yaml
+
+$ kubectl apply -f rbac.yaml
+$ kubectl apply -f calico.yaml
+```
+
+also
+
+```
+$ cat /etc/cni/net.d/10-calico.conf
+
+$ sytemctl restart kubelet
+```
+
+
+## client
+
+```
+$ wget https://github.com/projectcalico/calicoctl/releases/download/v1.6.1/calicoctl
+$ chmod +x calicoctl
+
+$ ./calicoctl node status
+$ ./calicoctl get pool
+```
+
+## other docs
+
+- https://docs.projectcalico.org/v2.4/getting-started/kubernetes/installation/hosted/
+- https://docs.projectcalico.org/v2.4/usage/configuration/bgp
+- https://docs.projectcalico.org/v2.4/reference/cni-plugin/configuration
+- https://docs.projectcalico.org/v2.4/reference/public-cloud/aws
+- https://docs.projectcalico.org/v2.4/usage/troubleshooting/
