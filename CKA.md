@@ -16,6 +16,13 @@
 kubectl completion bash >> /etc/bash_completion.d/kubectl
 ```
 
+# secret permission
+
+- mode 0400 `256`
+- mode 0600 `384`
+- mode 0777 `511`
+
+
 # calico
 
 ## install
