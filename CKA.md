@@ -76,6 +76,16 @@ CFSSL
 - https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
 - https://kubernetes.io/docs/concepts/services-networking/network-policies/
 
+# kubectl custom columns
+
+```
+$ cat kubectl-nodeip.txt
+NAME          VERSION                         NODE-IP                      ROLE                             ALLOCATABLE-CPU         ALLOCATABLE-MEMORY         OS-IMAGE                 KERNEL-VERSION                 READY
+metadata.name .status.nodeInfo.kubeletVersion .status.addresses[0].address metadata.labels.ake-cluster/role .status.allocatable.cpu .status.allocatable.memory .status.nodeInfo.osImage .status.nodeInfo.kernelVersion {.status.conditions[?(@.type=="Ready")].reason}
+
+alias kubeinfo='kubectl get nodes -o custom-columns-file=/etc/kubernetes/kubectl-nodeip.txt'
+```
+
 ## other docs
 
 - bgp uses TCP port 179
