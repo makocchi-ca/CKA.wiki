@@ -94,6 +94,11 @@ hoge5-ake-nmzmwwe    v1.6.10   10.8.2.29   node      4                 6875816Ki
 calico master 10.8.2.17
 ```
 
+# run busybox
+
+`kubectl run busybox --rm -ti --image=busybox /bin/sh`
+
+
 # other docs
 
 - bgp uses TCP port 179
