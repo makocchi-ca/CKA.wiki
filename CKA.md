@@ -73,6 +73,8 @@ $ ./calicoctl get pool
 CFSSL
 - https://coreos.com/os/docs/latest/generate-self-signed-certificates.html
 - https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/
+- https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+- https://kubernetes.io/docs/concepts/services-networking/network-policies/
 
 ## other docs
 
