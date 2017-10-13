@@ -90,6 +90,8 @@ hoge5-ake-m0iqzzca   v1.6.10   10.8.2.33   master    2                 3263408Ki
 hoge5-ake-nhoyaca    v1.6.10   10.8.2.55   node      4                 6875816Ki            CentOS Linux 7 (Core)   3.10.0-514.26.2.el7.x86_64   KubeletReady
 hoge5-ake-nifrruy    v1.6.10   10.8.2.15   node      4                 6875816Ki            CentOS Linux 7 (Core)   3.10.0-514.26.2.el7.x86_64   KubeletReady
 hoge5-ake-nmzmwwe    v1.6.10   10.8.2.29   node      4                 6875816Ki            CentOS Linux 7 (Core)   3.10.0-514.26.2.el7.x86_64   KubeletReady
+
+calico master 10.8.2.17
 ```
 
 # other docs
