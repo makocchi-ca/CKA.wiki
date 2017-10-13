@@ -10,6 +10,12 @@
 - https://dl.k8s.io/v{{ version }}/kubernetes-client-linux-amd64.tar.gz
   - https://dl.k8s.io/v1.6.2/kubernetes-client-linux-amd64.tar.gz
 
+# bash completion
+
+```
+kubectl completion bash >> /etc/bash_completion.d/kubectl
+```
+
 # calico
 
 ## install
