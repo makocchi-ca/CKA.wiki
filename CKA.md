@@ -3,6 +3,13 @@
 - https://github.com/kelseyhightower/kubernetes-the-hard-way/tree/master/docs
 - https://github.com/walidshaari/Kubernetes-Certified-Administrator
 
+# k8s binary
+
+- https://dl.k8s.io/v{{ version }}/kubernetes-server-linux-amd64.tar.gz
+  - https://dl.k8s.io/v1.6.2/kubernetes-server-linux-amd64.tar.gz
+- https://dl.k8s.io/v{{ version }}/kubernetes-client-linux-amd64.tar.gz
+  - https://dl.k8s.io/v1.6.2/kubernetes-client-linux-amd64.tar.gz
+
 # calico
 
 ## install
