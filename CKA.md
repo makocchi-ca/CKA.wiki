@@ -31,6 +31,10 @@ kubectl completion bash >> /etc/bash_completion.d/kubectl
 
 - https://v1-6.docs.kubernetes.io/docs/concepts/services-networking/ingress/
 
+# Network policy
+- https://v1-6.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+- https://v1-6.docs.kubernetes.io/docs/concepts/services-networking/network-policies/
+
 # debug service
 
 - https://v1-6.docs.kubernetes.io/docs/tasks/debug-application-cluster/debug-service/
@@ -83,11 +87,6 @@ $ ./calicoctl get pool
 CFSSL
 - https://coreos.com/os/docs/latest/generate-self-signed-certificates.html
 - https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/
-
-
-# Network policy
-- https://v1-6.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
-- https://kubernetes.io/docs/concepts/services-networking/network-policies/
 
 # kubectl custom columns
 
