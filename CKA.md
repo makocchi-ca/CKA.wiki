@@ -27,6 +27,10 @@ kubectl completion bash >> /etc/bash_completion.d/kubectl
 
 - https://v1-6.docs.kubernetes.io/docs/tasks/job/parallel-processing-expansion/
 
+# Ingress
+
+- https://v1-6.docs.kubernetes.io/docs/concepts/services-networking/ingress/
+
 # debug service
 
 - https://v1-6.docs.kubernetes.io/docs/tasks/debug-application-cluster/debug-service/
