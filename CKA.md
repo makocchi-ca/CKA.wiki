@@ -23,6 +23,13 @@ kubectl completion bash >> /etc/bash_completion.d/kubectl
 - mode 0600 `384`
 - mode 0777 `511`
 
+# Job
+
+- https://v1-6.docs.kubernetes.io/docs/tasks/job/parallel-processing-expansion/
+
+# debug service
+
+- https://v1-6.docs.kubernetes.io/docs/tasks/debug-application-cluster/debug-service/
 
 # calico
 
@@ -57,7 +64,6 @@ adding `--network-plugin=cni` and `--cni-conf-dir=/etc/cni/net.d`
 $ sytemctl restart kubelet
 ```
 
-
 ## client
 
 ```
@@ -73,7 +79,10 @@ $ ./calicoctl get pool
 CFSSL
 - https://coreos.com/os/docs/latest/generate-self-signed-certificates.html
 - https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/
-- https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+
+
+# Network policy
+- https://v1-6.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
 - https://kubernetes.io/docs/concepts/services-networking/network-policies/
 
 # kubectl custom columns
@@ -84,14 +93,6 @@ NAME          VERSION                         NODE-IP                      ROLE 
 metadata.name .status.nodeInfo.kubeletVersion .status.addresses[0].address metadata.labels.ake-cluster/role .status.allocatable.cpu .status.allocatable.memory .status.nodeInfo.osImage .status.nodeInfo.kernelVersion {.status.conditions[?(@.type=="Ready")].reason}
 
 alias kubeinfo='kubectl get nodes -o custom-columns-file=/etc/kubernetes/kubectl-nodeip.txt'
-
-NAME                 VERSION   NODE-IP     ROLE      ALLOCATABLE-CPU   ALLOCATABLE-MEMORY   OS-IMAGE                KERNEL-VERSION               READY
-hoge5-ake-m0iqzzca   v1.6.10   10.8.2.33   master    2                 3263408Ki            CentOS Linux 7 (Core)   3.10.0-514.26.2.el7.x86_64   KubeletReady
-hoge5-ake-nhoyaca    v1.6.10   10.8.2.55   node      4                 6875816Ki            CentOS Linux 7 (Core)   3.10.0-514.26.2.el7.x86_64   KubeletReady
-hoge5-ake-nifrruy    v1.6.10   10.8.2.15   node      4                 6875816Ki            CentOS Linux 7 (Core)   3.10.0-514.26.2.el7.x86_64   KubeletReady
-hoge5-ake-nmzmwwe    v1.6.10   10.8.2.29   node      4                 6875816Ki            CentOS Linux 7 (Core)   3.10.0-514.26.2.el7.x86_64   KubeletReady
-
-calico master 10.8.2.17
 ```
 
 # run busybox
@@ -101,7 +102,6 @@ calico master 10.8.2.17
 
 # other docs
 
-- bgp uses TCP port 179
 - https://docs.projectcalico.org/v2.4/getting-started/kubernetes/installation/hosted/
 - https://docs.projectcalico.org/v2.4/usage/configuration/bgp
 - https://docs.projectcalico.org/v2.4/reference/cni-plugin/configuration
