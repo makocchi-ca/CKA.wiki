@@ -27,6 +27,10 @@ kubectl completion bash >> /etc/bash_completion.d/kubectl
 
 - https://v1-6.docs.kubernetes.io/docs/tasks/job/parallel-processing-expansion/
 
+# DNS
+
+- https://v1-6.docs.kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+
 # Ingress
 
 - https://v1-6.docs.kubernetes.io/docs/concepts/services-networking/ingress/
