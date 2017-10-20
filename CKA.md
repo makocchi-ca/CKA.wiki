@@ -107,6 +107,27 @@ spec:
 
 - https://v1-6.docs.kubernetes.io/docs/tasks/job/parallel-processing-expansion/
 
+```
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: jobexample
+  labels:
+    jobgroup: jobexample
+spec:
+  template:
+    metadata:
+      name: jobexample
+      labels:
+        jobgroup: jobexample
+    spec:
+      containers:
+      - name: c
+        image: busybox
+        command: ["sh", "-c", "echo London"]
+      restartPolicy: Never
+```
+
 # DNS
 
 - https://v1-6.docs.kubernetes.io/docs/concepts/services-networking/dns-pod-service/
