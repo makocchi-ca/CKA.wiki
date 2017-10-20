@@ -19,9 +19,57 @@ kubectl completion bash >> /etc/bash_completion.d/kubectl
 
 # secret permission
 
+```
+# Create files containing the username and password:
+echo -n "admin" > ./username.txt
+echo -n "1f2d1e2e67df" > ./password.txt
+
+# Package these files into secrets:
+kubectl create secret generic user --from-file=./username.txt
+kubectl create secret generic pass --from-file=./password.txt
+```
+
 - mode 0400 `256`
 - mode 0600 `384`
 - mode 0777 `511`
+
+# Liveness and Readiness Probes
+
+- https://v1-6.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/
+
+# Init Container
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: init-demo
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    ports:
+    - containerPort: 80
+    volumeMounts:
+    - name: workdir
+      mountPath: /usr/share/nginx/html
+  # These containers are run during pod initialization
+  initContainers:
+  - name: install
+    image: busybox
+    command:
+    - wget
+    - "-O"
+    - "/work-dir/index.html"
+    - http://kubernetes.io
+    volumeMounts:
+    - name: workdir
+      mountPath: "/work-dir"
+  dnsPolicy: Default
+  volumes:
+  - name: workdir
+    emptyDir: {}
+```
 
 # Job
 
@@ -38,6 +86,48 @@ kubectl completion bash >> /etc/bash_completion.d/kubectl
 # Network policy
 - https://v1-6.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
 - https://v1-6.docs.kubernetes.io/docs/concepts/services-networking/network-policies/
+
+# Volume
+
+## non persistent
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: redis
+spec:
+  containers:
+  - name: redis
+    image: redis
+    volumeMounts:
+    - name: redis-storage
+      mountPath: /data/redis
+  volumes:
+  - name: redis-storage
+    emptyDir: {}
+```
+
+## hostPath
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostp
+spec:
+  containers:
+  - name: hostp
+    image: nginx
+    volumeMounts:
+    - name: hostvol
+      mountPath: /data
+  volumes:
+  - name: hostvol
+    hostPath:
+      path: /data
+```
+
 
 # debug service
 
