@@ -115,6 +115,8 @@ metadata:
   labels:
     jobgroup: jobexample
 spec:
+  completions: 20
+  parallelism: 6
   template:
     metadata:
       name: jobexample
