@@ -79,6 +79,29 @@ spec:
     emptyDir: {}
 ```
 
+# DaemonSet
+
+```yaml
+apiVersion: extensions/v1beta1
+kind: DaemonSet
+metadata:
+  name: sample-ds
+spec:
+  selector:
+    matchLabels:
+      app: sample-app
+  template:
+    metadata:
+      labels:
+        app: sample-app
+    spec:
+      containers:
+        - name: nginx-container
+          image: zembutsu/docker-sample-nginx:1.0
+          ports:
+            - containerPort: 80
+```
+
 # Job
 
 - https://v1-6.docs.kubernetes.io/docs/tasks/job/parallel-processing-expansion/
