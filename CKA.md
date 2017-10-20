@@ -1,3 +1,11 @@
+# tmux
+
+```
+set-option -g prefix C-a
+unbind-key C-b
+bind-key C-a send-prefix
+```
+
 # Links
 - https://medium.com/@walidshaari/kubernetes-certified-administrator-cka-43a25ca4c61c
 - https://github.com/kelseyhightower/kubernetes-the-hard-way/tree/master/docs
