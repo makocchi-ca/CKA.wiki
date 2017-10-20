@@ -107,7 +107,7 @@ spec:
 
 - https://v1-6.docs.kubernetes.io/docs/tasks/job/parallel-processing-expansion/
 
-```
+```yaml
 apiVersion: batch/v1
 kind: Job
 metadata:
