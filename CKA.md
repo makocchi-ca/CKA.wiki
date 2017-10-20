@@ -43,6 +43,20 @@ kubectl completion bash >> /etc/bash_completion.d/kubectl
 
 - https://v1-6.docs.kubernetes.io/docs/tasks/debug-application-cluster/debug-service/
 
+# ETCD
+
+## snapshot
+
+`ETCDCTL_API=3 etcdctl --endpoints http://127.0.0.1:2379 snapshot save snapshot.db`
+
+also
+
+```
+   --cert-file value                identify HTTPS client using this SSL certificate file
+   --key-file value                 identify HTTPS client using this SSL key file
+   --ca-file value                  verify certificates of HTTPS-enabled servers using this CA bundle
+```
+
 # calico
 
 ## install
