@@ -90,6 +90,7 @@ spec:
 # Ingress
 
 - https://v1-6.docs.kubernetes.io/docs/concepts/services-networking/ingress/
+- https://v1-6.docs.kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
 
 ```yaml
 apiVersion: extensions/v1beta1
