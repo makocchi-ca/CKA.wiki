@@ -1,14 +1,16 @@
 
 
 ### binary
-
+```bash
 wget https://dl.k8s.io/v1.6.2/kubernetes-server-linux-amd64.tar.gz
 gzip -dc kubernetes-server-linux-amd64.tar.gz | tar xvf -
 mkdir -p /opt/kubernetes/{bin,cert}
 for x in kube-apiserver kube-controller-manager kubelet kube-proxy kube-scheduler; do cp kubernetes/server/bin/${x} /opt/kubernetes/bin/.; chmod 755 /opt/kubernetes/bin/${x} ; done
+```
 
 ### SSL
 
+```bash
 mkdir -p /var/tmp/ssl
 cd /var/tmp/ssl
 wget https://pkg.cfssl.org/R1.2/cfssl_linux-amd64
@@ -23,13 +25,14 @@ echo '{"signing":{"default":{"expiry":"43800h","usages":["signing","key encipher
 export ADDRESS=kubernetes,kubernetes.default.svc.cluster.local,10.8.2.15
 export NAME=server
 echo '{"CN":"'$NAME'","hosts":[""],"key":{"algo":"rsa","size":2048}}' | ./cfssl gencert -config=ca-config.json -ca=ca.pem -ca-key=ca-key.pem -hostname="$ADDRESS" - | ./cfssljson -bare $NAME
+```
 
 ### etcd
 
+```bash
 wget https://storage.googleapis.com/etcd/v3.2.9/etcd-v3.2.9-linux-amd64.tar.gz
 gzip -dc etcd-v3.2.9-linux-amd64.tar.gz | tar xvf -
 cp etcd-v3.2.9-linux-amd64/etcd /opt/kubernetes/bin/etcd
-
 
 cat <<EOF>/etc/systemd/system/etcd.service
 [Unit]
@@ -57,15 +60,19 @@ echo "ETCD_ADVERTISE_CLIENT_URLS=http://127.0.0.1:2379" >> /etc/default/etcd
 systemctl daemon-reload
 systemctl enable etcd
 systemctl restart etcd
+```
 
 ### docker
 
+```bash
 apt-get install docker.io
 systemctl enable docker
 systemctl restart docker
+```
 
 ### /opt/kubernetes/kubernetes.conf
 
+```bash
 cat <<EOF>/opt/kubernetes/kubernetes.conf
 apiVersion: v1
 clusters:
@@ -87,10 +94,15 @@ current-context: admin@kubernetes
 kind: Config
 preferences: {}
 EOF
+```
 
 ### kube-apiserver
 
+```bash
 export ETCD=http://10.8.2.15:2379
+```
+
+```bash
 mkdir -p /var/log/kube-apiserver
 
 cat <<EOF>/etc/systemd/system/kube-apiserver.service
@@ -117,9 +129,11 @@ EOF
 systemctl daemon-reload
 systemctl enable kube-apiserver
 systemctl restart kube-apiserver
+```
 
 ### kube-controll-manager
 
+```bash
 mkdir -p /var/log/kube-controller-manager
 
 cat <<EOF>/etc/systemd/system/kube-controller-manager.service
@@ -145,10 +159,11 @@ EOF
 systemctl daemon-reload
 systemctl enable kube-controller-manager
 systemctl restart kube-controller-manager
-
+```
 
 ### kube-scheduler
 
+```bash
 mkdir -p /var/log/kube-scheduler
 
 cat <<EOF>/etc/systemd/system/kube-scheduler.service
@@ -174,14 +189,12 @@ EOF
 systemctl daemon-reload
 systemctl enable kube-scheduler
 systemctl restart kube-scheduler
-
-
-################################
+```
 
 ### flannel
 
-###################
 (on master)
+```bash
 cat << _EOF_ > /tmp/flannel-config.json
 {
  "Network": "10.100.0.0/16",
@@ -194,10 +207,11 @@ cat << _EOF_ > /tmp/flannel-config.json
  }
 }
 _EOF_
+
 cat /tmp/flannel-config.json | etcdctl set /coreos.com/network/config
+```
 
-###################
-
+```bash
 cat << 'EOF' > /etc/cni/net.d/flannel.conf
 {
     "name": "podnet",
@@ -243,9 +257,11 @@ EOF
 systemctl daemon-reload
 systemctl enable flanneld
 systemctl restart flanneld
+```
 
 ### kubelet
 
+```bash
 mkdir -p /var/log/kubelet
 mkdir -p /etc/cni/net.d
 
@@ -272,9 +288,11 @@ EOF
 systemctl daemon-reload
 systemctl enable kubelet
 systemctl restart kubelet
+```
 
 ### kube-proxy
 
+```bash
 mkdir -p /var/log/kube-proxy
 
 cat <<EOF>/etc/systemd/system/kube-proxy.service
@@ -300,4 +318,4 @@ EOF
 systemctl daemon-reload
 systemctl enable kube-proxy
 systemctl restart kube-proxy
-
+```
