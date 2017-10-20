@@ -11,6 +11,7 @@ bind-key C-a send-prefix
 - https://github.com/kelseyhightower/kubernetes-the-hard-way/tree/master/docs
 - https://github.com/walidshaari/Kubernetes-Certified-Administrator
 - https://kubernetes.io/docs/tasks/debug-application-cluster/debug-application/
+- https://wiki.cyberagent.group/user/aoyama_masaya/kubernetes
 
 # k8s binary
 
