@@ -43,7 +43,18 @@ CKA については後ほど説明させて頂きます。
 まだ具体的なお話はできないのですが、水面下でいろいろ動いていますので今後ご期待下さい！  
 電子書籍化に関しては現実的には難しいかもしれないのですが、挑戦したいと思っています。Kubernetes に関しては日本語の技術書が現時点で無いので技術書のようなものを出したいと思っていますが、正直なところゼミに許された活動時間だけではなかなか難しいと思っています。しかし電子書籍化までは行かなくても、この developers blog のような技術 blog にて知見をいろいろ出すことは最低限していこうと思っています。
 
-## CKA とは
+## Certified Kubernetes Administrator(CKA) とは
+
+CKA は The Linux Foundation Project の一つである [Cloud Native Computing Foundation(CNCF)](https://www.cncf.io/) が出している資格試験の 1 つです。  
+GA リリースされたのは 2017 年 9 月ですので非常に新しい資格試験となっています。  
+試験の形式は全て実技形式で、Kubernetes の構築、設定、アプリケーションの deploy まで非常に幅広い知識が必要とされます。  
+(出題される問題のカテゴリは[こちらに公開](https://github.com/cncf/curriculum/blob/master/certified_kubernetes_administrator_exam_V0.9.pdf)されています)  
+  
+CKA は CNCF が出している資格ということで世界的にも通用するはずですし、何より始まったばかりの試験ということで世界的にもまだ取得者の数が少ない資格です。  
+サイバーエージェントとしてこの新しい資格を取得する人数を増やすことで Kubernetes に対する技術力のアピールに繋がればいいなと思っています。
+
+
+
 
 
 
